@@ -15,10 +15,10 @@ pub fn main(args: &mut Args) {
             .collect_tuple()
             .unwrap();
 
-        start..end
+        start..(end + 1)
     });
 
-    let invalid_ids: Vec<usize> = ranges
+    let sum: usize = ranges
         .flatten()
         .filter(|n| {
             let num_string = n.to_string();
@@ -28,15 +28,12 @@ pub fn main(args: &mut Args) {
             while substr_len <= strlen / 2 {
                 let substring: String = num_string.chars().take(substr_len).collect();
 
-                let mut pattern = substring;
-                if num_string == pattern {
-                    return false;
-                }
+                let pattern = substring;
+                let mut comp = pattern.clone();
+                while comp.len() <= strlen {
+                    comp += pattern.clone().as_str();
 
-                while pattern.len() < strlen {
-                    pattern += pattern.clone().as_str();
-
-                    if pattern == num_string {
+                    if comp == num_string {
                         return true;
                     }
                 }
@@ -47,9 +44,7 @@ pub fn main(args: &mut Args) {
             return false;
         })
         .unique()
-        .collect();
-
-    let sum: usize = invalid_ids.iter().sum();
+        .sum();
 
     println!("{sum}")
 }
