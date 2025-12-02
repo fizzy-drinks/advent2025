@@ -15,26 +15,22 @@ impl Dial {
     }
 
     pub fn rotate(&mut self, rotation: Rotation) {
-        let mut remaining_rotation = rotation.delta();
+        let delta = rotation.delta();
+        let next_pos = self.position + delta;
 
-        while remaining_rotation != 0 {
-            let step = if rotation.direction == 'R' { 1 } else { -1 };
+        self.zero_clicks += next_pos.abs() / 100;
 
-            self.position += step;
-            remaining_rotation -= step;
-
-            if self.position >= 100 {
-                self.position -= 100;
-            }
-
-            if self.position < 0 {
-                self.position += 100;
-            }
-
-            if self.position == 0 {
-                self.zero_clicks += 1;
-            }
+        let has_hit_zero_descending = self.position != 0 && next_pos <= 0 && delta < 0;
+        if has_hit_zero_descending {
+            self.zero_clicks += 1
         }
+
+        let mut next_pos = next_pos % 100;
+        if next_pos < 0 {
+            next_pos += 100
+        }
+
+        self.position = next_pos;
 
         println!(
             "{}{},{},{}",
