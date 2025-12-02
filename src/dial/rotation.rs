@@ -1,18 +1,13 @@
 pub struct Rotation {
-    pub direction: i32,
+    pub direction: char,
     pub steps: i32,
 }
 
 impl Rotation {
     pub fn delta(&self) -> i32 {
-        self.direction * self.steps
-    }
+        let multiplier = if self.direction == 'L' { -1 } else { 1 };
 
-    pub fn new(delta: i32) -> Rotation {
-        Rotation {
-            direction: if delta > 0 { 1 } else { -1 },
-            steps: delta.abs(),
-        }
+        self.steps * multiplier
     }
 }
 
@@ -21,8 +16,8 @@ impl From<&str> for Rotation {
         let mut chars = line.chars();
 
         let direction = match chars.next() {
-            Some('R') => 1,
-            Some('L') => -1,
+            Some('R') => 'R',
+            Some('L') => 'L',
             _ => panic!("Failed to parse direction {}", line),
         };
 
@@ -34,6 +29,6 @@ impl From<&str> for Rotation {
             ),
         };
 
-        Rotation::new(steps * direction)
+        Rotation { direction, steps }
     }
 }
