@@ -1,14 +1,15 @@
-mod dial;
-use std::{env::args, fs::read_to_string};
+use std::env::args;
 
-use dial::Dial;
+mod d1;
+mod d2;
 
 fn main() {
-    let filename = args().skip(1).next().unwrap();
-    let content = read_to_string(filename).unwrap();
+    let mut args = args();
+    let day = args.nth(1).unwrap_or("2".to_string());
 
-    let mut dial = Dial::new();
-
-    let rotations = content.lines().map(|line| line.into());
-    rotations.for_each(|r| dial.rotate(r));
+    match day.as_str() {
+        "1" => d1::main(&mut args),
+        "2" => d2::main(&mut args),
+        _ => panic!("Day {} not found", day),
+    }
 }

@@ -176,10 +176,10 @@ mod tests {
 
     #[test]
     fn validate_full_input() {
-        let input = read_to_string("test/input.csv").unwrap();
+        let input = read_to_string("test/d1/input.csv").unwrap();
         let input = input.lines().map(|l| l.split(','));
 
-        let test = read_to_string("test/test.csv").unwrap();
+        let test = read_to_string("test/d1/test.csv").unwrap();
         let test = test.lines().map(|l| l.split(','));
 
         let mut dial = Dial::new();
