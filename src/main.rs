@@ -2,6 +2,7 @@ use std::env::args;
 
 mod d1;
 mod d2;
+mod d3;
 
 fn main() {
     let mut args = args();
@@ -10,6 +11,7 @@ fn main() {
     match day.as_str() {
         "1" => d1::main(&mut args),
         "2" => d2::main(&mut args),
+        "3" => d3::main(&mut args),
         _ => panic!("Day {} not found", day),
     }
 }
