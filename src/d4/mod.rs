@@ -6,28 +6,10 @@ use std::{
 
 const MAX_USED_ADJACENT_CELLS: usize = 3;
 
+#[derive(Clone, Copy, PartialEq)]
 enum Cell {
     Empty,
     Used,
-}
-
-impl Clone for Cell {
-    fn clone(&self) -> Cell {
-        match self {
-            Cell::Empty => Cell::Empty,
-            Cell::Used => Cell::Used,
-        }
-    }
-}
-
-impl PartialEq for Cell {
-    fn eq(&self, other: &Cell) -> bool {
-        match (self, other) {
-            (Cell::Empty, Cell::Empty) => true,
-            (Cell::Used, Cell::Used) => true,
-            _ => false,
-        }
-    }
 }
 
 impl Display for Cell {
