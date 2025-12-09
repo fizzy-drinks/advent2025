@@ -92,6 +92,28 @@ impl Grid {
             })
             .sum()
     }
+
+    pub fn remove_accessible(&self) -> Grid {
+        let new_cells = self
+            .data
+            .iter()
+            .enumerate()
+            .map(|(y, row)| {
+                row.iter()
+                    .enumerate()
+                    .map(|(x, cell)| {
+                        if self.cell_accessible(x, y) {
+                            return Cell::Empty;
+                        }
+
+                        cell.clone()
+                    })
+                    .collect()
+            })
+            .collect();
+
+        Grid { data: new_cells }
+    }
 }
 
 impl From<&str> for Grid {
@@ -145,8 +167,18 @@ pub fn main(args: &mut Args) {
     };
 
     let content = content.trim();
-    let grid: Grid = content.into();
-    let accessible = grid.count_accessible();
+    let mut grid: Grid = content.into();
 
-    println!("{accessible}")
+    let used = grid.count_used();
+
+    while grid.count_accessible() > 0 {
+        grid = grid.remove_accessible();
+    }
+
+    println!("{grid}");
+
+    let inaccessible = grid.count_used();
+    let removed = used - inaccessible;
+
+    println!("{removed}")
 }
